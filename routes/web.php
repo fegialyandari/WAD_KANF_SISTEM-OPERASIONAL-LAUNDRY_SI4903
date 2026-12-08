@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BahanPembersihController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\MesinCuciController;
 use App\Http\Controllers\LayananController;
 
 Route::get('/', function () {
@@ -17,12 +19,14 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
 
-// pengguna yang sudah login boleh melihat data
+// Pengguna yang sudah login boleh melihat data
 Route::middleware('auth')->group(function () {
     Route::get('/bahan', [BahanPembersihController::class, 'index'])->name('bahan.index');
     Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
+    Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
+    Route::get('/mesincuci', [MesinCuciController::class, 'index'])->name('mesincuci.index');
 
-    // CRUD untuk admin
+    // Hanya admin yang boleh melakukan tambah, edit, dan hapus
     Route::middleware('role:admin')->group(function () {
         Route::post('/bahan', [BahanPembersihController::class, 'store'])->name('bahan.store');
         Route::get('/bahan/{id}/edit', [BahanPembersihController::class, 'edit'])->name('bahan.edit');
@@ -33,5 +37,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->name('supplier.edit');
         Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
         Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
+
+        Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
+        Route::get('/pelanggan/{id}/edit', [PelangganController::class, 'edit'])->name('pelanggan.edit');
+        Route::put('/pelanggan/{id}', [PelangganController::class, 'update'])->name('pelanggan.update');
+        Route::delete('/pelanggan/{id}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
+
+        Route::post('/mesincuci', [MesinCuciController::class, 'store'])->name('mesincuci.store');
+        Route::get('/mesincuci/{id}/edit', [MesinCuciController::class, 'edit'])->name('mesincuci.edit');
+        Route::put('/mesincuci/{id}', [MesinCuciController::class, 'update'])->name('mesincuci.update');
+        Route::delete('/mesincuci/{id}', [MesinCuciController::class, 'destroy'])->name('mesincuci.destroy');
     });
 });
