@@ -11,7 +11,7 @@ class BahanPembersihController extends Controller
     {
         $bahan = BahanPembersih::all();
 
-        return view('bahan', compact('bahan'));
+        return view('modulD.bahan', compact('bahan'));
     }
 
     public function store(Request $request)

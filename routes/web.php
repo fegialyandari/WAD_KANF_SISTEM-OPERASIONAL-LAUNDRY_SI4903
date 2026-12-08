@@ -1,15 +1,42 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BahanPembersihController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\PelangganController;
 
 Route::get('/', function () {
-    return redirect()->route('bahan.index');
+    return redirect()->route('login');
 });
 
-Route::resource('bahan', BahanPembersihController::class)
-    ->names('bahan');
+// Login dan logout
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 
-Route::resource('supplier', SupplierController::class)
-    ->names('supplier');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')->name('logout');
+
+// Semua pengguna yang sudah login boleh melihat data
+Route::middleware('auth')->group(function () {
+    Route::get('/bahan', [BahanPembersihController::class, 'index'])->name('bahan.index');
+    Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
+    Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
+
+    // Hanya admin yang boleh melakukan tambah, edit, dan hapus
+    Route::middleware('role:admin')->group(function () {
+        Route::post('/bahan', [BahanPembersihController::class, 'store'])->name('bahan.store');
+        Route::get('/bahan/{id}/edit', [BahanPembersihController::class, 'edit'])->name('bahan.edit');
+        Route::put('/bahan/{id}', [BahanPembersihController::class, 'update'])->name('bahan.update');
+        Route::delete('/bahan/{id}', [BahanPembersihController::class, 'destroy'])->name('bahan.destroy');
+
+        Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
+        Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->name('supplier.edit');
+        Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
+        Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
+        Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelanggan.store');
+        Route::get('/pelanggan/{id}/edit', [PelangganController::class, 'edit'])->name('pelanggan.edit');
+        Route::put('/pelanggan/{id}', [PelangganController::class, 'update'])->name('pelanggan.update');
+        Route::delete('/pelanggan/{id}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
+    });
+});
