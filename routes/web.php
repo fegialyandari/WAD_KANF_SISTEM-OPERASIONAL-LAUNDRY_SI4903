@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BahanPembersihController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\LayananController;
 
 Route::get('/', function () {
     return redirect()->route('login');
