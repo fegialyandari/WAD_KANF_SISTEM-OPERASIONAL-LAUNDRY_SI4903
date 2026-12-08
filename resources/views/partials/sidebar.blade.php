@@ -17,7 +17,8 @@
             Mesin Cuci
         </a>
 
-        <a href="#" class="sidebar-link">
+        <a href="{{ route('pelanggan.index') }}"
+            class="sidebar-link {{ request()->routeIs('pelanggan.*') ? 'active' : '' }}">
             <span>👥</span>
             Pelanggan
         </a>
