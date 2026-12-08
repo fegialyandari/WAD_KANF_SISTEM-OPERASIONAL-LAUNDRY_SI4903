@@ -7,6 +7,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\MesinCuciController;
 use App\Http\Controllers\LayananController;
+use App\Http\Controllers\PesananController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -25,6 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
     Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
     Route::get('/mesincuci', [MesinCuciController::class, 'index'])->name('mesincuci.index');
+    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
 
     // Hanya admin yang boleh melakukan tambah, edit, dan hapus
     Route::middleware('role:admin')->group(function () {
@@ -47,5 +49,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/mesincuci/{id}/edit', [MesinCuciController::class, 'edit'])->name('mesincuci.edit');
         Route::put('/mesincuci/{id}', [MesinCuciController::class, 'update'])->name('mesincuci.update');
         Route::delete('/mesincuci/{id}', [MesinCuciController::class, 'destroy'])->name('mesincuci.destroy');
+
+        Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
+        Route::get('/pesanan/{id}/edit', [PesananController::class, 'edit'])->name('pesanan.edit');
+        Route::put('/pesanan/{id}', [PesananController::class, 'update'])->name('pesanan.update');
+        Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
     });
 });
