@@ -1,19 +1,19 @@
-<?php namespace App\Http\Controllers;
+<?php
+
+namespace App\Http\Controllers;
 
 use App\Models\Supplier;
+
 use Illuminate\Http\Request;
 
 class SupplierController extends Controller
 {
-    // Menampilkan data supplier
     public function index()
     {
         $supplier = Supplier::all();
-
-        return view('supplier', compact('supplier'));
+        return view('modulD.supplier', compact('supplier'));
     }
 
-    // Menyimpan data supplier baru
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -24,22 +24,17 @@ class SupplierController extends Controller
         ]);
 
         Supplier::create($data);
-
-        return redirect()
-            ->route('supplier.index')
-            ->with('success', 'Data supplier berhasil ditambahkan.');
+        return redirect()->route('supplier.index')->with('success', 'Data supplier berhasil ditambahkan.');
     }
 
-    // Menampilkan form edit supplier
     public function edit(Supplier $supplier)
     {
-        return view('supplier', [
+        return view('modulD.supplier', [
             'supplier' => Supplier::all(),
             'editData' => $supplier,
         ]);
     }
 
-    // Memperbarui data supplier
     public function update(Request $request, Supplier $supplier)
     {
         $data = $request->validate([
@@ -50,19 +45,12 @@ class SupplierController extends Controller
         ]);
 
         $supplier->update($data);
-
-        return redirect()
-            ->route('supplier.index')
-            ->with('success', 'Data supplier berhasil diperbarui.');
+        return redirect()->route('supplier.index')->with('success', 'Data supplier berhasil diperbarui.');
     }
 
-    // Menghapus data supplier
     public function destroy(Supplier $supplier)
     {
         $supplier->delete();
-
-        return redirect()
-            ->route('supplier.index')
-            ->with('success', 'Data supplier berhasil dihapus.');
+        return redirect()->route('supplier.index')->with('success', 'Data supplier berhasil dihapus.');
     }
 }

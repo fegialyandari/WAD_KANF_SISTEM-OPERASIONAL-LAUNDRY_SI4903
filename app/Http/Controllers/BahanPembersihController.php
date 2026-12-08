@@ -11,7 +11,7 @@ class BahanPembersihController extends Controller
     {
         $bahan = BahanPembersih::all();
 
-        return view('bahan', compact('bahan'));
+        return view('modulD.bahan', compact('bahan'));
     }
 
     public function store(Request $request)
@@ -38,7 +38,7 @@ class BahanPembersihController extends Controller
         $edit_data = BahanPembersih::findOrFail($id);
         $bahan = BahanPembersih::all();
 
-        return view('bahan', compact('bahan', 'edit_data'));
+        return view('modulD.bahan', compact('bahan', 'edit_data'));
     }
 
     public function update(Request $request, string $id)
