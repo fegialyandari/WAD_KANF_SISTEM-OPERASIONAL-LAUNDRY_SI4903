@@ -56,3 +56,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
     });
 });
+
+Route::get('/api/pelanggan', function () {
+    return \App\Models\Pelanggan::all();
+});
