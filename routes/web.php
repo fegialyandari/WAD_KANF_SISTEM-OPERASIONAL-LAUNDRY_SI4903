@@ -55,8 +55,16 @@ Route::middleware('auth')->group(function () {
         Route::put('/pesanan/{id}', [PesananController::class, 'update'])->name('pesanan.update');
         Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
     });
+<<<<<<< HEAD
 });
 
 Route::get('/api/pelanggan', function () {
     return \App\Models\Pelanggan::all();
+=======
+
+});
+
+Route::get('/api/bahan-pembersih', function () {
+    return \App\Models\BahanPembersih::all();
+>>>>>>> ae60a86bc064d1e9402854f14a2429bb9a0930ad
 });
