@@ -57,5 +57,4 @@ Route::middleware('auth')->group(function () {
     });
 });
 Route::get('/api/mesincuci', function () {
-    return \App\Models\MesinCuci::all();
-});
+    return \App\Models\MesinCuci::all();});
