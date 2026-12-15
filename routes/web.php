@@ -56,3 +56,6 @@ Route::middleware('auth')->group(function () {
         Route::delete('/pesanan/{id}', [PesananController::class, 'destroy'])->name('pesanan.destroy');
     });
 });
+Route::get('/api/mesincuci', function () {
+    return \App\Models\MesinCuci::all();
+});
